@@ -1,0 +1,10 @@
+credentials:
+  root:
+    user: root
+    password: sakila
+    host: "%"
+
+#serverVersion: 9.4.0
+serverInstances: 1
+routerInstances: 1 # or use router.instances
+baseServerId: 1000

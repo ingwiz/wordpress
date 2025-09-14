@@ -1,0 +1,122 @@
+# 13.09.2025
+Loki with filesystem storage
+https://sagar-srivastava.medium.com/setting-up-grafana-loki-on-kubernetes-a-simplified-guide-97fbf850ba55
+
+# 11.09.2025
+DeepSeek ->
+-- Loki config
+    # Для версий Loki >= 2.9.0
+    limits_config:
+      allow_structured_metadata: true
+      volume_enabled: true
+
+    # Включение pattern_ingester
+    ingester:
+      pattern_ingester:
+        enabled: true
+
+-- Loki as a new datasource for Grafana:
+    Способ 1 (additionalDataSources) — это лучший и наиболее идиоматичный способ для Helm-чарта kube-prometheus-stack. Он полностью управляется через Helm и не требует ручного вмешательства в объекты Kubernetes.
+    Способ 2 (ручной ConfigMap) — отличный быстрый хак, если нужно быстро добавить источник данных без перевыката всего чарта. Он также хорошо работает и является стандартной практикой.
+    Способ 3 (GrafanaOperator) — нишевое решение для тех, кто сознательно использует оператор. Скорее всего, он вам не подходит.
+
+-- Kube-prometheus-stack:
+grafana.operator.dashboardsConfigMapRefEnabled
+
+Этот параметр разрешает или запрещает Grafana Operator использовать ConfigMap-ы в качестве источников для дашбордов. Если включено, оператор сможет считывать дашборды из ConfigMap-ов и создавать на их основе ресурсы GrafanaDashboard (пользовательские ресурсы Kubernetes, CRD).
+Зачем это нужно?
+    Обычно дашборды Grafana хранятся в виде JSON-файлов и могут быть размещены в ConfigMap-ах (например, если они генерируются или управляются через Helm).
+    Если вы используете Grafana Operator, он умеет автоматически обнаруживать дашборды в ConfigMap-ах и импортировать их в Grafana.
+    По умолчанию эта функция отключена (false), так как не все используют Grafana Operator.
+
+operator:
+  dashboardsConfigMapRefEnabled: true
+После этого оператор начнет отслеживать ConfigMap-ы с метками/аннотациями, указывающими на то, что они содержат дашборды Grafana.
+---
+grafana.operator.matchLabels:
+    Этот параметр позволяет указать метки, которые будут использоваться для выбора экземпляра Grafana, с которым должен работать оператор.
+    Grafana Operator может управлять несколькими экземплярами Grafana в кластере. С помощью matchLabels вы можете указать, какой именно экземпляр (или экземпляры) должен использовать оператор для применения дашбордов, данных источников и т.д.
+    Например, если у вас есть два экземпляра Grafana с метками app: grafana и app: grafana-backup, то вы можете настроить matchLabels на app: grafana, чтобы оператор применял конфигурации только к основному экземпляру.
+    Значение по умолчанию пустое, что означает, что оператор будет пытаться применять конфигурации ко всем экземплярам Grafana, если не указано иное.
+---
+Важно!
+    Эти параметры имеют смысл только если вы используете Grafana Operator (например, установили его отдельно или через другой чарт).
+    Если вы используете «встроенную» Grafana из самого чарта kube-prometheus-stack (т.е. grafana.enabled: true), эти настройки обычно не нужны — дашборды настраиваются автоматически через боковые контейнеры (sidecars).
+
+# 10.09.2025
+- add Grafana CR for loki datasource
+
+# loki-stack - to see fluent-bit
+https://github.com/grafana/helm-charts/tree/main/charts/loki-stack
+
+-->
+- name: "fluent-bit"
+  condition: fluent-bit.enabled
+  repository: "https://grafana.github.io/helm-charts"
+  version: "^2.3.0"
+
+--> Where are Grafana datasource configs?
+kube-prometheus-stack-grafana-fc5c75f48-7njm6:/usr/share/grafana$ pwd
+/usr/share/grafana
+kube-prometheus-stack-grafana-fc5c75f48-7njm6:/usr/share/grafana$ ls conf/provisioning/datasources/
+sample.yaml
+
+-->
+https://grafana.com/docs/grafana/latest/datasources/loki/
+
+Grafana-operator, crossnamespace
+https://grafana.github.io/grafana-operator/docs/examples/crossnamespace/readme/
+
+# ---
+An example Ingress that makes use of the controller:
+  apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    name: example
+    namespace: foo
+  spec:
+    ingressClassName: nginx
+    rules:
+      - host: www.example.com
+        http:
+          paths:
+            - pathType: Prefix
+              backend:
+                service:
+                  name: exampleService
+                  port:
+                    number: 80
+              path: /
+    # This section is only required if TLS is to be enabled for the Ingress
+    tls:
+      - hosts:
+        - www.example.com
+        secretName: example-tls
+
+If TLS is enabled for the Ingress, a Secret containing the certificate and key must also be provided:
+
+  apiVersion: v1
+  kind: Secret
+  metadata:
+    name: example-tls
+    namespace: foo
+  data:
+    tls.crt: <base64 encoded cert>
+    tls.key: <base64 encoded key>
+  type: kubernetes.io/tls
+
+# --- Monitoring
+kube-prometheus-stack has been installed. Check its status by running:
+  kubectl --namespace monitoring get pods -l "release=kube-prometheus-stack"
+
+Get Grafana 'adm' user password by running:
+
+  kubectl --namespace monitoring get secrets kube-prometheus-stack-grafana -o jsonpath="{.data.admin-password}" | base64 -d ; echo
+
+Access Grafana local instance:
+
+  export POD_NAME=$(kubectl --namespace monitoring get pod -l "app.kubernetes.io/name=grafana,app.kubernetes.io/instance=kube-prometheus-stack" -oname)
+  kubectl --namespace monitoring port-forward $POD_NAME 3000
+
+Visit https://github.com/prometheus-operator/kube-prometheus for instructions on how to create & configure Alertmanager and Prometheus instances using the Operator.
++ popd

@@ -1,0 +1,38 @@
+loki:
+  config:
+    schema_config:
+      configs:
+      - from: 2025-01-01
+        store: boltdb-shipper
+        object_store: filesystem
+        schema: v11
+        index:
+          prefix: index_
+          period: 24h
+    # https://grafana.com/docs/grafana/latest/explore/simplified-exploration/logs/access/#install-in-loki
+    pattern_ingester:
+      enabled: true
+    limits_config:
+      allow_structured_metadata: true
+      volume_enabled: true
+
+
+  ## ref: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+  ## If you set enabled as "True", you need :
+  ## - create a pv which above 10Gi and has same namespace with loki
+  ## - keep storageClassName same with below setting
+  persistence:
+    enabled: True
+    storageClassName: yc-network-hdd            
+    accessModes:
+    - ReadWriteOnce
+    size: 10Gi
+    annotations:
+      app.kubernetes.io/name: Loki
+
+
+promtail:
+  enabled: false
+
+fluent-bit:
+  enabled: true

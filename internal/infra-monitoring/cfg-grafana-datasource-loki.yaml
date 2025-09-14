@@ -1,0 +1,19 @@
+apiVersion: v1
+# Or we need to use url: "http://loki-stack-headless.loki-stack.svc.cluster.local:3100" ?
+data:
+  loki-stack-datasource.yaml: |-
+    apiVersion: 1
+    datasources:
+    - name: Loki
+      type: loki
+      access: proxy
+      url: "http://loki-stack.loki-stack.svc.cluster.local:3100"
+      version: 1
+      isDefault: true
+      jsonData:
+        {}
+kind: ConfigMap
+metadata:
+  namespace: monitoring
+  labels:
+    app: loki-stack

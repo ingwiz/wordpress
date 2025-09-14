@@ -1,0 +1,6 @@
+# Source: https://dev.mysql.com/doc/mysql-operator/en/mysql-operator-innodbcluster-simple-helm.html
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: mycluster-sa
+  namespace: mysql

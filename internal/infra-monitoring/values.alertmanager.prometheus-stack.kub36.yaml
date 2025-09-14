@@ -1,0 +1,36 @@
+# https://medium.com/@varunarya_98682/quick-guide-to-grafana-prometheus-and-alertmanager-deployment-on-kubernetes-3103375bc494
+alertmanager:
+  enabled: true
+  ingress:
+    ingressClassName: nginx
+    enabled: true
+    annotations:
+      # kubernetes.io/ingress.allow-http: "false"
+      nginx.ingress.kubernetes.io/auth-type: basic
+      # web-secret - is a Secret
+      nginx.ingress.kubernetes.io/auth-secret: web-secret
+      nginx.ingress.kubernetes.io/auth-realm: 'Authentication Required'
+      cert-manager.io/cluster-issuer: "letsencrypt"
+    hosts:
+      - kub36.84-201-175-45.nip.io
+    path: /alertmanager/
+    pathType: ImplementationSpecific
+    tls:
+      - secretName: kub36-letsencrypt-secret
+        hosts:
+        - kub36.84-201-175-45.nip.io
+  ## Settings affecting alertmanagerSpec
+  ## ref: https://github.com/prometheus-operator/prometheus-operator/blob/main/Documentation/api-reference/api.md#alertmanagerspec
+  ##
+  alertmanagerSpec:
+    routePrefix: /alertmanager/
+    externalUrl: https://kub36.84-201-175-45.nip.io/alertmanager/
+    storage:
+      volumeClaimTemplate:
+        spec:
+          accessModes:
+            - ReadWriteOnce
+          storageClassName: yc-network-hdd
+          resources:
+            requests:
+              storage: 1Gi

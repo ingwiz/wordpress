@@ -1,0 +1,40 @@
+# auth:
+#   createDatabase: false
+  # existingSecret: mysql-root-password-secret
+
+primary:
+  # resourcesPreset: "micro"
+  resources:
+    requests:
+      cpu: 500m
+      memory: 512Mi
+    limits:
+      cpu: 750m
+      memory: 1024Mi
+
+  persistence:
+    enabled: true
+    existingClaim: "mysql-pv-claim"
+
+  # persistentVolumeClaimRetentionPolicy:
+  #   enabled: enable
+
+  # https://github.com/bitnami/charts/issues/11345
+  startupProbe:
+    enabled: true
+    initialDelaySeconds: 30
+    periodSeconds: 10
+    timeoutSeconds: 1
+    failureThreshold: 15
+    successThreshold: 1
+
+# turn on BITNAMI_DEBUG
+# diagnosticMode:
+#   enabled: true
+image:
+  debug: true
+
+volumePermissions:
+  ## @param volumePermissions.enabled Enable init container that changes the owner and group of the persistent volume(s) mountpoint to `runAsUser:fsGroup`
+  ##
+  enabled: true
