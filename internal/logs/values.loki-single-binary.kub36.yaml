@@ -1,6 +1,7 @@
 ---
 # parameters from here: https://sagar-srivastava.medium.com/setting-up-grafana-loki-on-kubernetes-a-simplified-guide-97fbf850ba55
 loki:
+  auth_enabled: false
   commonConfig:
     replication_factor: 1
   schemaConfig:
