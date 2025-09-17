@@ -8,7 +8,7 @@ SCRIPTPATH="$( cd -- "$(dirname "$0")" >/dev/null 2>&1 ; pwd -P )"
 pushd ${SCRIPTPATH} >/dev/null
 
 helm  upgrade --install fluent-bit -f values.fluent-bit.kub36.yaml ./fluent-bit/ \
-    -n loki --create-namespace
+    -n fluent-bit --create-namespace
 
 popd >/dev/null
 echo Successfully.

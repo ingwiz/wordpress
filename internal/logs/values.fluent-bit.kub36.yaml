@@ -1,3 +1,4 @@
 ---
 loki:
-  serviceName: "loki"  # Defaults to "${RELEASE}-loki" if not set
+  serviceName: "loki-gateway.loki.svc.cluster.local"  # Defaults to "${RELEASE}-loki" if not set
+  servicePort: 80
