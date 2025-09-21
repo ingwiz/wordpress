@@ -4,24 +4,28 @@ set -uxeo pipefail
 
 echo === Encrypt secrets...
 
+SECRETS="
+    mariadb-credentials.env
+    monitoring-grafana-secret.env
+    monitoring-web-secret.env
+    wordpress-db-credentials.env
+"
+
 SCRIPTPATH="$( cd -- "$(dirname "$0")" >/dev/null 2>&1 ; pwd -P )"
 
 pushd ${SCRIPTPATH} >/dev/null
-. ./setup_infra.env
+#. ./setup_infra.env
+ENCRYPT="sops --config ./.sops.yml encrypt"
 
-AGE_PUBKEY=$(age-keygen -y $INFRA_AGE_KEY)
-# sops encrypt --encrypted-suffix 'password' ./secrets/mysql-cfg.yaml \
-#     --age $AGE_PUBKEY \
-#     > ./secrets.enc/mysql-cfg.enc.yaml
+rm -f ./secrets.enc/*
 
-# sops encrypt --age $AGE_PUBKEY \
-#     --encrypted-suffix 'data' \
-#     ./secrets/mysql-root-password-secret.yaml \
-#     > ./manifests.mysql/mysql-root-password-secret.enc.yaml
-
-sops encrypt --age $AGE_PUBKEY \
-    ./secrets/mysql-root-password.yaml \
-    > ./.charts/mysql-root-password.enc.yaml
+for secret in $SECRETS; do
+    new_filename=${secret%.*}.sops.${secret/*.}
+    src=./secrets/$secret
+    dst=./secrets.enc/$new_filename
+    echo "$src -> $dst"
+    $ENCRYPT $src > $dst
+done
 
 popd >/dev/null
 echo Successfully.

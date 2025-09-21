@@ -4,7 +4,7 @@ sops decrypt ./wordpress-db-credentials.enc.env | kubectl create secret generic 
 
 -- MariaDB test server 
 apt install mariadb-client
-mariadb --user=USER --password=PASSWORD --host=mariadb.mariadb.svc.cluster.local [DB]
+mariadb --user=$USER --password=$PASSWORD --host=mariadb.mariadb.svc.cluster.local [DB]
 
 # 13.09.2025
 Loki with filesystem storage

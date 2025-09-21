@@ -2,9 +2,9 @@
 storage:
   requestedSize: 10Gi
 
-userDatabase: {}
+# userDatabase: {}
   ## Optional existing secret with database name, user and password
-  # existingSecret:
+  # existingSecret: mariadb-secret
   ## Name of the user database
   # name:
   ##  Use secretKey when existingSecret was specified otherwise value

@@ -2,33 +2,18 @@
 
 set -uxeo pipefail
 
+LOAD_BALANCER_IP=84.201.175.45
+
 echo === Setting up Nginx ingress controller...
 
 SCRIPTPATH="$( cd -- "$(dirname "$0")" >/dev/null 2>&1 ; pwd -P )"
 pushd ${SCRIPTPATH} >/dev/null
 
-# rm -rf .charts/ingress-nginx/*
-# helm pull oci://cr.yandex/yc-marketplace/yandex-cloud/ingress-nginx/chart/ingress-nginx \
-#    --version 4.12.1 \
-#    --untar \
-#    --untardir .charts/
-
-# !!! This command !!!
-# helm install ingress-nginx -n ingress-nginx --set controller.service.loadBalancerIP=$RESERVED_IP ../.charts/ingress-nginx/
-
 helm upgrade --install \
   ingress-nginx oci://cr.yandex/yc-marketplace/yandex-cloud/ingress-nginx/chart/ingress-nginx \
   --version 4.12.1 \
-  --namespace ingress-nginx \
-  --create-namespace
-
-
-#  ingress-nginx .charts/ingress-nginx/
-
-# helm upgrade --install ingress-nginx ingress-nginx \
-#   --repo https://kubernetes.github.io/ingress-nginx \
-#   --namespace ingress-nginx \
-#   --create-namespace
+  -n ingress-nginx --create-namespace \
+  --set controller.service.loadBalancerIP=$LOAD_BALANCER_IP
 
 echo === Setting up Cert Manager...
 
