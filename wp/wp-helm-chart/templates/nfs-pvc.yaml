@@ -1,16 +1,14 @@
-{{- if .Values.nfsStorage.size }}
 kind: PersistentVolumeClaim
 apiVersion: v1
 metadata:
-  name: {{ "nfs-pvc" }}-{{ include "wp-helm-chart.fullname" . }}
+  name: pvc-nfs-wordpress-upload
   labels:
     {{- include "wp-helm-chart.labels" . | nindent 4 }}
 spec:
   # kubectl get storageclasses.storage.k8s.io
   storageClassName: nfs-client
   accessModes:
-    - {{ .Values.nfsStorage.accessModes | default "ReadWriteOnce" }}
+    - {{ .Values.nfsPVC.accessModes | default "ReadWriteOnce" }}
   resources:
     requests:
-      storage: {{ .Values.nfsStorage.size }}
-{{- end }}
+      storage: {{ .Values.nfsPVC.size }}

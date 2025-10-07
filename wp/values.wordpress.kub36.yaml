@@ -1,2 +1,39 @@
-nfsStorage:
-  size: 10Gi
+# nfsStorage:
+#   size: 20Gi
+
+db_host: mariadb.mariadb.svc.cluster.local
+wp_db_secret_name: wordpress-db-secret
+
+# Additional volumes on the output Deployment definition.
+volumes:
+  - name: nfs-storage
+    persistentVolumeClaim:
+      claimName: pvc-nfs-wordpress-upload
+
+# Additional volumeMounts on the output Deployment definition.
+volumeMounts:
+  - name: nfs-storage
+    mountPath: "/var/www/html/wp-content/uploads"
+#   readOnly: true
+
+ingress:
+  enabled: true
+  className: nginx
+  annotations:
+    # nginx.ingress.kubernetes.io/auth-type: basic
+    # web-secret - is a Secret
+    # nginx.ingress.kubernetes.io/auth-secret: web-secret
+    # nginx.ingress.kubernetes.io/auth-realm: 'Authentication Required'
+    cert-manager.io/cluster-issuer: "letsencrypt"
+  hosts:
+    - host: wp-kub36.84-201-175-45.nip.io
+      paths:
+        - path: /
+          pathType: ImplementationSpecific
+          # backend:
+          #   service:
+          #     name: svc-wordpress
+  tls:
+    - secretName: wp-kub36-letsencrypt-secret
+      hosts:
+      - wp-kub36.84-201-175-45.nip.io
