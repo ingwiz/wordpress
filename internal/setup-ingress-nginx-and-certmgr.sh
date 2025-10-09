@@ -2,12 +2,12 @@
 
 set -uxeo pipefail
 
-LOAD_BALANCER_IP=84.201.175.45
-
 echo === Setting up Nginx ingress controller...
 
 SCRIPTPATH="$( cd -- "$(dirname "$0")" >/dev/null 2>&1 ; pwd -P )"
 pushd ${SCRIPTPATH} >/dev/null
+# import LOAD_BALANCER_IP
+. ./includes-bash
 
 helm upgrade --install \
   ingress-nginx oci://cr.yandex/yc-marketplace/yandex-cloud/ingress-nginx/chart/ingress-nginx \

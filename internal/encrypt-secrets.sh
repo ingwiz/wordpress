@@ -12,14 +12,15 @@ SECRETS="
 "
 
 SCRIPTPATH="$( cd -- "$(dirname "$0")" >/dev/null 2>&1 ; pwd -P )"
-
 pushd ${SCRIPTPATH} >/dev/null
-#. ./setup_infra.env
+. ./includes-bash
+
 ENCRYPT="sops --config ./.sops.yml encrypt"
 
-rm -f ./secrets.enc/*
+rm -f ./secrets.enc/${CD_ENVIRONMENT}.*
 
-for secret in $SECRETS; do
+for s in $SECRETS; do
+    secret=${CD_ENVIRONMENT}.$s
     new_filename=${secret%.*}.sops.${secret/*.}
     src=./secrets/$secret
     dst=./secrets.enc/$new_filename

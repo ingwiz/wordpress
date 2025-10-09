@@ -1,0 +1,2 @@
+#### old mysql chart, but with metrics
+https://github.com/helm/charts/blob/master/stable/mysql/README.md

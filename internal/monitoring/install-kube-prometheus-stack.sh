@@ -6,8 +6,9 @@ echo === Setting up web-secret for monitoring...
 
 SCRIPTPATH="$( cd -- "$(dirname "$0")" >/dev/null 2>&1 ; pwd -P )"
 pushd ${SCRIPTPATH} >/dev/null
+. ../includes-bash
 
-. <(sops decrypt ../secrets.enc/monitoring-web-secret.sops.env)
+. <(sops decrypt ../secrets.enc/${CD_ENVIRONMENT}.monitoring-web-secret.sops.env)
 
 # Name auth is mandatory, don't change it!
 secret_file=../secrets.enc/auth
@@ -22,13 +23,13 @@ echo set up web-secret: successfully.
 
 echo === Setting up kube-prometheus-stack helm chart...
 
-. <(sops decrypt ../secrets.enc/monitoring-grafana-secret.sops.env)
+. <(sops decrypt ../secrets.enc/${CD_ENVIRONMENT}.monitoring-grafana-secret.sops.env)
 
 helm --debug upgrade --install kube-prometheus-stack \
     -n monitoring --create-namespace \
-    -f values.alertmanager.prometheus-stack.kub36.yaml \
-    -f values.grafana.prometheus-stack.kub36.yaml \
-    -f values.prometheus.prometheus-stack.kub36.yaml \
+    -f ${CD_ENVIRONMENT}.values.alertmanager.prometheus-stack.kub36.yaml \
+    -f ${CD_ENVIRONMENT}.values.grafana.prometheus-stack.kub36.yaml \
+    -f ${CD_ENVIRONMENT}.values.prometheus.prometheus-stack.kub36.yaml \
     --set grafana.adminUser=$LOGIN \
     --set grafana.adminPassword="$PASSWORD" \
     ./kube-prometheus-stack/

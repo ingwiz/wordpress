@@ -6,11 +6,12 @@ echo === Installing NFS Provisioner...
 
 SCRIPTPATH="$( cd -- "$(dirname "$0")" >/dev/null 2>&1 ; pwd -P )"
 pushd ${SCRIPTPATH} >/dev/null
+. ../includes-bash
 
 helm  upgrade --install nfs-provisioner nfs-subdir-external-provisioner/ \
     -n nfs-provisioner --create-namespace \
-    --set nfs.server=10.128.0.28 \
-    --set nfs.path=/nfs-storage
+    --set nfs.server=$NFS_SERVER \
+    --set nfs.path=$NFS_PATH
 
 popd >/dev/null
 echo Successfully.

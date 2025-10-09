@@ -23,7 +23,7 @@ kubectl_update rolebinding $APP_SA-edit \
 
 kubectl_update secret generic $APP_DB_SECRET \
     --namespace $APP_NS \
-    --from-env-file=<(sops decrypt ../secrets.enc/wordpress-db-credentials.sops.env)
+    --from-env-file=<(sops decrypt ../secrets.enc/${CD_ENVIRONMENT}.wordpress-db-credentials.sops.env)
 
 popd >/dev/null
 echo Successful.

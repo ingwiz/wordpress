@@ -2,6 +2,8 @@
 storage:
   requestedSize: 10Gi
 
+useDeployment: true
+
 # userDatabase: {}
   ## Optional existing secret with database name, user and password
   # existingSecret: mariadb-secret
