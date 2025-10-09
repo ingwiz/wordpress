@@ -4,30 +4,50 @@
   connection: local
   vars_files:
     - gitlab_vars.yaml
+  # vars:
+    # define via --extra-vars next vars:
+    # kubeconfig (fullpath filename)
+    # gitlab_project_api_token
+    # cd_environment
+    # app_ns
+    # app_sa
+    # app_db_secret
   tasks:
     - name: Debug
       ansible.builtin.debug:
-        msg: 
+        msg:
+          - app_ns:{{ app_ns }}
+          - app_sa:{{ app_sa }}
+          - app_db_secret:{{ app_db_secret }}
+          - cd_environment:{{ cd_environment }}
+          - gitlab_api_url:{{ gitlab_api_url }}
+          - gitlab_project_api_token:{{ gitlab_project_api_token }}
           - kubeconfig:{{ kubeconfig }}
-          - sops_age_key_file:{{ sops_age_key_file }}
-          - sops_gitlab:{{ sops_gitlab }}
-          - gitlab_uri:{{ gitlab_uri }}
 
-    - name: Set or update some CI/CD variables
+    - name: Set or update CI/CD variables
       community.general.gitlab_project_variable:
-        api_url: "{{ gitlab_uri }}"
-        api_token: "{{ token }}"
-        project: "{{ project }}"
+        api_url: "{{ gitlab_api_url }}"
+        api_token: "{{ gitlab_project_api_token }}"
+        project: "{{ gitlab_project }}"
         purge: true
         variables:
           - name: KUBECONFIG
             value: "{{ lookup('file', kubeconfig) }}"
             variable_type: file
+            environment_scope: "{{ cd_environment }}"
             raw: true
-          - name: SOPS_AGE_KEY_FILE
-            value: "{{ lookup('file', sops_age_key_file) }}"
-            variable_type: file
+          - name: APP_NS
+            value: "{{ app_ns }}"
+            variable_type: env_var
+            environment_scope: "{{ cd_environment }}"
             raw: true
-      vars:
-        project: "{{ sops_gitlab.gitlab_projects.whoami.project }}"
-        token: "{{ sops_gitlab.gitlab_projects.whoami.token }}"
+          - name: APP_SA
+            value: "{{ app_sa }}"
+            variable_type: env_var
+            environment_scope: "{{ cd_environment }}"
+            raw: true
+          - name: APP_DB_SECRET
+            value: "{{ app_db_secret }}"
+            variable_type: env_var
+            environment_scope: "{{ cd_environment }}"
+            raw: true

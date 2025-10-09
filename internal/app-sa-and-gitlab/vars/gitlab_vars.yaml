@@ -1,11 +1,5 @@
-sops_gitlab: >-
-  {{
-  lookup('community.sops.sops', 'secrets-gitlab.enc.yaml')
-  | ansible.builtin.from_yaml
-  }}
-
-# gitlab_uri: https://rbr-devops-workshop.gitlab.yandexcloud.net/
-gitlab_uri: https://gitlab.rebrainme.com
-
-kubeconfig: "{{ lookup('ansible.builtin.env', 'SA_KUBE_CONF') }}"
-sops_age_key_file: "{{ lookup('ansible.builtin.env', 'APP_AGE_KEY') }}"
+# gitlab_api_url: https://rbr-devops-workshop.gitlab.yandexcloud.net/
+# Gitlab API URL
+gitlab_api_url: https://gitlab.rebrainme.com
+# Project name
+gitlab_project: kubernetes_users_repos/594/36-final

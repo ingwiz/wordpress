@@ -13,6 +13,8 @@
 11. Prepare Gitlab environment:
 - Creating sa and DB secret for App: `./app-sa-and-gitlab/1-ns-sa-and-secret.sh`
 - Createing KUBECONFIG for Deploy App: `./app-sa-and-gitlab/2-make-kubeconfig-with-sa-token.sh`
-- Configure Gitlab Environment for App: NOT READY YET!
+- Check the `gitlab_project` and `gitlab_api_url` variables in the `./app-sa-and-gitlab/vars/gitlab_vars.yaml` file
+- and run `./app-sa-and-gitlab/3-setup-gitlab-vars.sh` to configure Gitlab Environment for App.
+
 
 Now the infrastructure is ready for the deployment of our Application

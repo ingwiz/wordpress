@@ -2,25 +2,25 @@
 
 set -uxeo pipefail
 
-echo === Encrypt secrets...
-
-SECRETS="
-    mariadb-credentials.env
-    monitoring-grafana-secret.env
-    monitoring-web-secret.env
-    wordpress-db-credentials.env
-"
-
 SCRIPTPATH="$( cd -- "$(dirname "$0")" >/dev/null 2>&1 ; pwd -P )"
 pushd ${SCRIPTPATH} >/dev/null
 . ./includes-bash
 
+SECRETS="
+    gitlab-project-api-token.env
+    ${CD_ENVIRONMENT}.mariadb-credentials.env
+    ${CD_ENVIRONMENT}.monitoring-grafana-secret.env
+    ${CD_ENVIRONMENT}.monitoring-web-secret.env
+    ${CD_ENVIRONMENT}.wordpress-db-credentials.env
+"
+
+echo === Encrypt secrets...
+
 ENCRYPT="sops --config ./.sops.yml encrypt"
 
-rm -f ./secrets.enc/${CD_ENVIRONMENT}.*
+# rm -f ./secrets.enc/${CD_ENVIRONMENT}.*
 
-for s in $SECRETS; do
-    secret=${CD_ENVIRONMENT}.$s
+for secret in $SECRETS; do
     new_filename=${secret%.*}.sops.${secret/*.}
     src=./secrets/$secret
     dst=./secrets.enc/$new_filename

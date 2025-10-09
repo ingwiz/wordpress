@@ -11,7 +11,7 @@ pushd ${SCRIPTPATH} >/dev/null
 export KUBECONFIG=${APP_SA_KUBE_CONF}
 helm --debug upgrade --install wordpress wp-helm-chart/ \
     --namespace wordpress \
-    -f values.wordpress.kub36.yaml \
+    -f ${CD_ENVIRONMENT}.values.wordpress.kub36.yaml \
     --set serviceAccount.name=$APP_SA \
     --set wp_db_secret_name=$APP_DB_SECRET
 

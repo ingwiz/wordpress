@@ -29,8 +29,8 @@ TOKEN=$($KUBECTL -n $APP_NS create token ${APP_SA} --duration=$TOKEN_DURATION)
 rm -f $APP_SA_KUBE_CONF
 
 # make new kubeconfig
-# KUBE_CONTEXT defined in ../infra.env
-# KUBE_CONTEXT=${APP_SA}@${CLUSTER_NAME}
+# APP_KUBE_CONTEXT defined in ../infra.env
+# APP_KUBE_CONTEXT=${APP_SA}@${CLUSTER_NAME}
 #
 $KUBECTL config set-credentials $APP_SA \
     --kubeconfig $APP_SA_KUBE_CONF \
@@ -45,14 +45,14 @@ $KUBECTL --insecure-skip-tls-verify=false config set-cluster $CLUSTER_NAME \
     --server="$KUBE_SERVER" \
     --embed-certs --certificate-authority=<(echo "$CA_DATA")
 
-$KUBECTL config set-context $KUBE_CONTEXT \
+$KUBECTL config set-context $APP_KUBE_CONTEXT \
     --kubeconfig $APP_SA_KUBE_CONF \
     --cluster $CLUSTER_NAME \
     --user=$APP_SA \
     || true
 
 # setup default context
-$KUBECTL config use $KUBE_CONTEXT --kubeconfig $APP_SA_KUBE_CONF
+$KUBECTL config use $APP_KUBE_CONTEXT --kubeconfig $APP_SA_KUBE_CONF
 
 # crypt kubeconfig if you need
 # AGE_PUBKEY=$(age-keygen -y $APP_AGE_KEY)
