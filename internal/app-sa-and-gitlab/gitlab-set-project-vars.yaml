@@ -1,0 +1,33 @@
+---
+- name: Gitlab - set project vars
+  hosts: localhost
+  connection: local
+  vars_files:
+    - gitlab_vars.yaml
+  tasks:
+    - name: Debug
+      ansible.builtin.debug:
+        msg: 
+          - kubeconfig:{{ kubeconfig }}
+          - sops_age_key_file:{{ sops_age_key_file }}
+          - sops_gitlab:{{ sops_gitlab }}
+          - gitlab_uri:{{ gitlab_uri }}
+
+    - name: Set or update some CI/CD variables
+      community.general.gitlab_project_variable:
+        api_url: "{{ gitlab_uri }}"
+        api_token: "{{ token }}"
+        project: "{{ project }}"
+        purge: true
+        variables:
+          - name: KUBECONFIG
+            value: "{{ lookup('file', kubeconfig) }}"
+            variable_type: file
+            raw: true
+          - name: SOPS_AGE_KEY_FILE
+            value: "{{ lookup('file', sops_age_key_file) }}"
+            variable_type: file
+            raw: true
+      vars:
+        project: "{{ sops_gitlab.gitlab_projects.whoami.project }}"
+        token: "{{ sops_gitlab.gitlab_projects.whoami.token }}"

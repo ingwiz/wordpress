@@ -1,0 +1,16 @@
+#!/bin/false
+# You can't run this file, only import
+
+__this_dir="$( cd -- "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 ; pwd -P )"
+. ${__this_dir}/infra.env
+
+KUBECTL="kubectl"
+# --insecure-skip-tls-verify"
+
+kubectl_update() {
+    $KUBECTL create $@ \
+    --save-config \
+    --dry-run=client \
+    -o yaml \
+    | $KUBECTL apply -f -
+}

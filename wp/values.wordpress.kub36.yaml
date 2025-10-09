@@ -2,7 +2,12 @@
 #   size: 20Gi
 
 db_host: mariadb.mariadb.svc.cluster.local
-wp_db_secret_name: wordpress-db-secret
+# The next secret must be created
+# wp_db_secret_name: wordpress-db-secret
+#
+# You must specify serviceAccount.name do deploy
+# serviceAccount:
+#   name: "wordpress-sa"
 
 # Additional volumes on the output Deployment definition.
 volumes:
