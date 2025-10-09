@@ -1,5 +1,0 @@
-  admissionWebhooks:
-    service:
-      annotations: {}
-      # clusterIP: ""
-      externalIPs: []
