@@ -1,3 +1,6 @@
+# 09.10.2025
+- Do I have to install `nfs-common` to all nodes where the provisioner pods might be runned?
+
 # 18.09.2025
 -- Create Secret from stdin
 sops decrypt ./wordpress-db-credentials.enc.env | kubectl create secret generic my-secret --from-env-file=/dev/stdin

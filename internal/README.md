@@ -9,7 +9,7 @@
 7. Install Fluent-bit: `./logs/install-fluent-bit.sh`
 8. Install Monitoring: `./monitoring/install-kube-prometheus-stack.sh`
 9. Install Database: `./db/install-mariadb.sh`
-10. Install NFS Provisioner: `./nfs-provisioner/install-nfs-provisioner.sh`
+10. Install NFS Provisioner: `./nfs-provisioner/install-nfs-provisioner.sh`.
 11. Prepare Gitlab environment:
 - Creating sa and DB secret for App: `./app-sa-and-gitlab/1-ns-sa-and-secret.sh`
 - Createing KUBECONFIG for Deploy App: `./app-sa-and-gitlab/2-make-kubeconfig-with-sa-token.sh`
