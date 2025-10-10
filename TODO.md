@@ -4,3 +4,4 @@
 4. prometheus-kube-prometheus-stack-prometheus-0: replicas 2->1
 5. kube-prometheus-stack-grafana-fc5c75f48-7njm6: replicas 3->1
 6. loki-0: replicas 2 - can we reduce to 1 ?
+7. Maybe NFS pvc should be created at the infrastructure creation stage?
