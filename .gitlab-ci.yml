@@ -11,10 +11,11 @@ stages:
   image: 
     name: alpine/helm:3.19
     entrypoint: [""]
-  # before_script:
+  before_script:
     # KUBECONFIG already points to our kubeconig file, so
     # we don't need the next command
     # - mkdir -p ${HOME}/.kube/ && cp ${KUBECONFIG} ${HOME}/.kube/config
+    - cd ./wp
   script:
     - helm --debug upgrade --install wordpress wp-helm-chart/
         -f ${VALUES}
