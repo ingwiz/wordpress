@@ -4,6 +4,4 @@ Read `./internal/README.md`
 
 ### Deploy Application
 
-Do: `./wp/install-wordpress.sh`
-
-In progress: Using Gitlab environment
+Use web interface of you Gitlab, or run `./wp/install-wordpress.sh`
