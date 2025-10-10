@@ -8,7 +8,10 @@ stages:
 
 .deploy:
   stage: deploy
-  image: alpine/helm
+  image: 
+    name: alpine/helm
+    tag: 3.19
+    entrypoint: [""]
   # before_script:
     # KUBECONFIG already points to our kubeconig file, so
     # we don't need the next command
