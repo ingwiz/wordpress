@@ -1,0 +1,39 @@
+# workflow:
+#   rules:
+#     - if: $CI_PIPELINE_SOURCE == "web"
+
+stages:
+  - deploy
+
+
+.deploy:
+  stage: deploy
+  image: alpine/helm
+  # before_script:
+    # KUBECONFIG already points to our kubeconig file, so
+    # we don't need the next command
+    # - mkdir -p ${HOME}/.kube/ && cp ${KUBECONFIG} ${HOME}/.kube/config
+  script:
+    - helm --debug upgrade --install wordpress wp-helm-chart/
+        -f ${VALUES}
+        --namespace $APP_NS
+        --set serviceAccount.name=$APP_SA
+        --set wp_db_secret_name=$APP_DB_SECRET
+
+
+app:deploy:dev:
+  extends: .deploy
+  when: manual
+  variables:
+    VALUES: dev.values.wordpress.kub36.yaml
+  environment:
+    name: dev
+
+
+app:deploy:prod:
+  extends: .deploy
+  when: manual
+  variables:
+    VALUES: prod.values.wordpress.kub36.yaml
+  environment:
+    name: prod
