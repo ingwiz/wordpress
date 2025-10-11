@@ -1,0 +1,37 @@
+# https://medium.com/@varunarya_98682/quick-guide-to-grafana-prometheus-and-alertmanager-deployment-on-kubernetes-3103375bc494
+prometheus:
+  enabled: true
+  ingress:
+    ingressClassName: nginx
+    enabled: true
+    annotations:
+      # kubernetes.io/ingress.allow-http: "false"
+      nginx.ingress.kubernetes.io/auth-type: basic
+      # web-secret - is a Secret
+      nginx.ingress.kubernetes.io/auth-secret: web-secret
+      nginx.ingress.kubernetes.io/auth-realm: 'Authentication Required'
+      cert-manager.io/cluster-issuer: "letsencrypt"
+    hosts:
+      - kub36.158-160-170-77.nip.io
+    path: /prometheus/
+    pathType: ImplementationSpecific
+    tls:
+      - secretName: kub36-letsencrypt-secret
+        hosts:
+        - kub36.158-160-170-77.nip.io
+  ## Settings affecting prometheusSpec
+  ## ref: https://github.com/prometheus-operator/prometheus-operator/blob/master/Documentation/api.md#prometheusspec
+  ##
+  prometheusSpec:
+    routePrefix: /prometheus/
+    externalUrl: https://kub36.158-160-170-77.nip.io/prometheus/
+    storage:
+      volumeClaimTemplate:
+        spec:
+          accessModes:
+            - ReadWriteOnce
+          # I'm relying on the default class to be correct.
+          # storageClassName: yc-network-hdd
+          resources:
+            requests:
+              storage: 10Gi

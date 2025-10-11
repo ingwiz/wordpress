@@ -15,8 +15,8 @@ secret_file=../secrets.enc/auth
 
 htpasswd -bc $secret_file $LOGIN "$PASSWORD"
 
-kubectl create ns monitoring || true
-kubectl -n monitoring create secret generic web-secret --from-file=$secret_file
+$KUBECTL create ns monitoring || true
+$KUBECTL -n monitoring create secret generic web-secret --from-file=$secret_file
 
 echo set up web-secret: successfully.
 
@@ -25,7 +25,7 @@ echo === Setting up kube-prometheus-stack helm chart...
 
 . <(sops decrypt ../secrets.enc/${CD_ENVIRONMENT}.monitoring-grafana-secret.sops.env)
 
-helm --debug upgrade --install kube-prometheus-stack \
+$HELM --debug upgrade --install kube-prometheus-stack \
     -n monitoring --create-namespace \
     -f ${CD_ENVIRONMENT}.values.alertmanager.prometheus-stack.kub36.yaml \
     -f ${CD_ENVIRONMENT}.values.grafana.prometheus-stack.kub36.yaml \

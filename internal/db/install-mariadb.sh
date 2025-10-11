@@ -14,7 +14,7 @@ pushd ${SCRIPTPATH} >/dev/null
 # Here we load DB_ROOT_PASS var
 . <(sops decrypt ../secrets.enc/${CD_ENVIRONMENT}.mariadb-credentials.sops.env)
 
-helm  upgrade --install mariadb ./mariadb/ \
+$HELM upgrade --install mariadb ./mariadb/ \
     -n mariadb --create-namespace \
     -f ./values.mariadb.kub36.yaml \
     --set "settings.rootPassword.value=$DB_ROOT_PASS" \
