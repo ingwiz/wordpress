@@ -17,7 +17,7 @@ stages:
     # - mkdir -p ${HOME}/.kube/ && cp ${KUBECONFIG} ${HOME}/.kube/config
     - cd ./wp
   script:
-    - helm --debug upgrade --install wordpress wp-helm-chart/
+    - $HELM --debug upgrade --install wordpress wp-helm-chart/
         -f ${VALUES}
         --namespace $APP_NS
         --set serviceAccount.name=$APP_SA
@@ -29,6 +29,7 @@ app:deploy:dev:
   when: manual
   variables:
     VALUES: dev.values.wordpress.kub36.yaml
+    HELM: "helm --kube-insecure-skip-tls-verify"
   environment:
     name: dev
 
@@ -38,5 +39,6 @@ app:deploy:prod:
   when: manual
   variables:
     VALUES: prod.values.wordpress.kub36.yaml
+    HELM: "helm"
   environment:
     name: prod
