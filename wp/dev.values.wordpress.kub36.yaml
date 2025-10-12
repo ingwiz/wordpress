@@ -31,7 +31,7 @@ ingress:
     # nginx.ingress.kubernetes.io/auth-realm: 'Authentication Required'
     cert-manager.io/cluster-issuer: "letsencrypt"
   hosts:
-    - host: wp-dev.158-160-189-51.nip.io
+    - host: wp-dev.158-160-202-126.nip.io
       paths:
         - path: /
           pathType: ImplementationSpecific
@@ -41,4 +41,4 @@ ingress:
   tls:
     - secretName: wp-kub36-letsencrypt-secret
       hosts:
-      - wp-dev.158-160-189-51.nip.io
+      - wp-dev.158-160-202-126.nip.io

@@ -11,9 +11,8 @@
 ```
 kubectl patch storageclass nfs-client -p '{"metadata": {"annotations":{"storageclass.kubernetes.io/is-default-class":"true"}}}'
 ```
-7. Install ingress-nginx (if it is not already installed) and certmgr operators:
-  - `./setup-ingress-nginx.sh`
-  - `./setup-certmgr.sh`
+7. Install ingress-nginx (if it is not already installed): `./setup-ingress-nginx.sh`
+8. Install cert-manager: `./cert-manager/setup-certmgr.sh`
 8. Install Loki: `./logs/install-loki.sh`
 9. Install Fluent-bit: `./logs/install-fluent-bit.sh`
 10. Install Monitoring: `./monitoring/install-kube-prometheus-stack.sh`
@@ -33,3 +32,18 @@ Now the infrastructure is ready for the deployment of our Application
 2. Use `./_rebrain-env--update-kubeconfig-address.sh` to replace a Cluster API address for the external one. You have a choice:
   - use DNS name from certificate and add a corresponding entry to `/etc/hosts`. But if you do that, you will have to transfer this entry to the APP CI. I chose the second option:
   - use `--insecure-skip-tls-verify` for the `kubectl` command (look at `./dev.env`) and `--kube-insecure-skip-tls-verify` for the `helm` in the APP CI
+
+#### If you reinstalled cert-manager
+
+Clean crd resources (https://artifacthub.io/packages/helm/cert-manager/cert-manager) :
+```
+kubectl delete crd \
+  issuers.cert-manager.io \
+  clusterissuers.cert-manager.io \
+  certificates.cert-manager.io \
+  certificaterequests.cert-manager.io \
+  orders.acme.cert-manager.io \
+  challenges.acme.cert-manager.io
+
+kubectl delete ns cert-manager
+```

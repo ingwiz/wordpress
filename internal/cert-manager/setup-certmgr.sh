@@ -6,8 +6,7 @@ echo === Setting up Cert Manager...
 
 SCRIPTPATH="$( cd -- "$(dirname "$0")" >/dev/null 2>&1 ; pwd -P )"
 pushd ${SCRIPTPATH} >/dev/null
-# import LOAD_BALANCER_IP
-. ./includes-bash
+. ../includes-bash
 
 $HELM upgrade --install \
   cert-manager oci://quay.io/jetstack/charts/cert-manager \
@@ -15,6 +14,8 @@ $HELM upgrade --install \
   --namespace cert-manager \
   --create-namespace \
   --set crds.enabled=true
+
+$KUBECTL apply -f ./letsencrypt-cluster-issuer.yaml
 
 popd >/dev/null
 echo Successfully.

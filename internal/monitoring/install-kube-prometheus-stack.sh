@@ -15,8 +15,8 @@ secret_file=../secrets.enc/auth
 
 htpasswd -bc $secret_file $LOGIN "$PASSWORD"
 
-$KUBECTL create ns monitoring || true
-$KUBECTL -n monitoring create secret generic web-secret --from-file=$secret_file
+kubectl_update ns monitoring || true
+kubectl_update -n monitoring secret generic web-secret --from-file=$secret_file
 
 echo set up web-secret: successfully.
 
