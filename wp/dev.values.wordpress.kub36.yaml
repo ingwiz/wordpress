@@ -29,6 +29,7 @@ ingress:
     # web-secret - is a Secret
     # nginx.ingress.kubernetes.io/auth-secret: web-secret
     # nginx.ingress.kubernetes.io/auth-realm: 'Authentication Required'
+    acme.cert-manager.io/http01-edit-in-place: "true"
     cert-manager.io/cluster-issuer: "letsencrypt"
   hosts:
     - host: wp-dev.158-160-202-126.nip.io
