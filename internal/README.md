@@ -1,18 +1,24 @@
 ### Setup infrastructure for our application
 
-1. Make environment file (prod.env or dev.env) and make a soft-link to it with name infra.env (`infra.env -> ENV-FILE`)
+0. If you have not the kubeconfig file, download it to the `./secrets` and read `If the Cluster certificate issued for internal IP only` section below. Don't forget do `export KUBECONFIG=<fullpath-to-kubeconfig.file>`
+1. Make environment file (`prod.env` or `dev.env`) and make a soft-link to it with name infra.env (`infra.env -> ENV-FILE`)
 2. Specify secrets for the environment in the `secrets/` forder. See `secrets/.sample` files for examples.
 3. Encrypt secrets: `./encrypt-secrets.sh`. Look in the file for the secrets list.
 4. Specify hosts for monitoring ingresses in the `./monitoring/(prod|dev).values.*.yaml` files.
-5. Install ingress-nginx (if it is not already installed) and certmgr operators:
+5. Install nfs-common on all worker nodes
+6. Install NFS Provisioner: `./nfs-provisioner/install-nfs-provisioner.sh`
+- if you do not have a storageclass by default (the Rebrain test stand doesn't have one), make it for NFS Provisioner (read here for details: https://kubernetes.io/docs/tasks/administer-cluster/change-default-storage-class/):
+```
+kubectl patch storageclass nfs-client -p '{"metadata": {"annotations":{"storageclass.kubernetes.io/is-default-class":"true"}}}'
+```
+7. Install ingress-nginx (if it is not already installed) and certmgr operators:
   - `./setup-ingress-nginx.sh`
   - `./setup-certmgr.sh`
-6. Install Loki: `./logs/install-loki.sh`
-7. Install Fluent-bit: `./logs/install-fluent-bit.sh`
-8. Install Monitoring: `./monitoring/install-kube-prometheus-stack.sh`
-9. Install Database: `./db/install-mariadb.sh`
-10. Install NFS Provisioner: `./nfs-provisioner/install-nfs-provisioner.sh`
-11. Prepare Gitlab environment:
+8. Install Loki: `./logs/install-loki.sh`
+9. Install Fluent-bit: `./logs/install-fluent-bit.sh`
+10. Install Monitoring: `./monitoring/install-kube-prometheus-stack.sh`
+11. Install Database: `./db/install-mariadb.sh`
+12. Prepare Gitlab environment:
   - Creating sa and DB secret for App: `./app-sa-and-gitlab/1-ns-sa-and-secret.sh`
   - Creating KUBECONFIG for Deploy App: `./app-sa-and-gitlab/2-make-kubeconfig-with-sa-token.sh`
   - Check the `gitlab_project` and `gitlab_api_url` variables in the `./app-sa-and-gitlab/vars/gitlab_vars.yaml` file

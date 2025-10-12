@@ -1,6 +1,7 @@
 ---
 storage:
   requestedSize: 10Gi
+  # className: yc-network-hdd
 
 useDeployment: true
 

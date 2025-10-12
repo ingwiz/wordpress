@@ -6,8 +6,7 @@ print_usage() {
     cat<<EOF
 Getting CN and Altnames from Kubernetes server certificate...
 Usage: $0 <SERVER_ADDRESS>
-    <KUBE_CONFIG_FILE> - explicitly specify kubernetes config file
-    <SERVER_ADDRESS>      - Address must be [https://]ADDRESS:PORT
+    <SERVER_ADDRESS> - specify Kubernetes cluster API address HOST:PORT
 EOF
 }
 

@@ -12,19 +12,19 @@ alertmanager:
       nginx.ingress.kubernetes.io/auth-realm: 'Authentication Required'
       cert-manager.io/cluster-issuer: "letsencrypt"
     hosts:
-      - kub36.158-160-170-77.nip.io
+      - dev.158-160-189-51.nip.io
     path: /alertmanager/
     pathType: ImplementationSpecific
     tls:
       - secretName: kub36-letsencrypt-secret
         hosts:
-        - kub36.158-160-170-77.nip.io
+        - dev.158-160-189-51.nip.io
   ## Settings affecting alertmanagerSpec
   ## ref: https://github.com/prometheus-operator/prometheus-operator/blob/main/Documentation/api-reference/api.md#alertmanagerspec
   ##
   alertmanagerSpec:
     routePrefix: /alertmanager/
-    externalUrl: https://kub36.158-160-170-77.nip.io/alertmanager/
+    externalUrl: https://dev.158-160-189-51.nip.io/alertmanager/
     storage:
       volumeClaimTemplate:
         spec:
