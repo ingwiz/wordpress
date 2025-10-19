@@ -17,7 +17,7 @@ stages:
     # - mkdir -p ${HOME}/.kube/ && cp ${KUBECONFIG} ${HOME}/.kube/config
 
     - if [ -n "${API_HOST}" ] && [ -n "${API_EXT_IP}" ]; then
-        echo "${API_HOST} ${API_EXT_IP}" >> /etc/hosts ;
+        echo "${API_EXT_IP} ${API_HOST}" >> /etc/hosts ;
       fi
     - cat /etc/hosts
     - cd ./wp
