@@ -51,3 +51,14 @@
             variable_type: env_var
             environment_scope: "{{ cd_environment }}"
             raw: true
+          - name: API_HOST
+            value: "{{ api_host }}"
+            variable_type: env_var
+            environment_scope: "{{ cd_environment }}"
+            raw: true
+          - name: API_EXT_IP
+            value: "{{ api_ext_ip }}"
+            variable_type: env_var
+            environment_scope: "{{ cd_environment }}"
+            raw: true
+

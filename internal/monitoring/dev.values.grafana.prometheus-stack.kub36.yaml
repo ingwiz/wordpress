@@ -8,19 +8,20 @@ grafana:
     enabled: true
     annotations:
       # kubernetes.io/ingress.allow-http: "false"
+      acme.cert-manager.io/http01-edit-in-place: "true"
       cert-manager.io/cluster-issuer: "letsencrypt"
     hosts:
-      - dev.158-160-202-126.nip.io
+      - dev.158-160-132-230.nip.io
     path: /grafana/
     pathType: ImplementationSpecific
     tls:
       - secretName: kub36-letsencrypt-secret
         hosts:
-        - dev.158-160-202-126.nip.io
+        - dev.158-160-132-230.nip.io
   grafana.ini:
     server:
-      domain: dev.158-160-202-126.nip.io
-      root_url: https://dev.158-160-202-126.nip.io/grafana/
+      domain: dev.158-160-132-230.nip.io
+      root_url: https://dev.158-160-132-230.nip.io/grafana/
       serve_from_sub_path: true
 
   # I don't remember, where I saw this block

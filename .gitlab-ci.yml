@@ -15,6 +15,10 @@ stages:
     # KUBECONFIG already points to our kubeconig file, so
     # we don't need the next command
     # - mkdir -p ${HOME}/.kube/ && cp ${KUBECONFIG} ${HOME}/.kube/config
+
+    - if [ -n "${API_HOST}" ] && [ -n "${API_EXT_IP}" ]; then
+        echo "${API_HOST} ${API_EXT_IP}" >> /etc/hosts ;
+      fi
     - cd ./wp
   script:
     - $HELM --debug upgrade --install wordpress wp-helm-chart/
@@ -29,7 +33,14 @@ app:deploy:dev:
   when: manual
   variables:
     VALUES: dev.values.wordpress.kub36.yaml
-    HELM: "helm --kube-insecure-skip-tls-verify"
+    # HELM: "helm --kube-insecure-skip-tls-verify"
+    # If your Kubernetes cluster has only internal IP and you connect to it
+    # via external IP address, you need to add a correct record to /etc/hosts
+    # Please check the correct name of API server 
+    # with ./internal/_rebrain-env--get-kubeserves-altnames.sh
+    # ! If the cluster certificate has correct external IP, comment this var !
+    # ADD_TO_ETC_HOSTS will be exported to Gitlab project var
+    HELM: "helm"
   environment:
     name: dev
 

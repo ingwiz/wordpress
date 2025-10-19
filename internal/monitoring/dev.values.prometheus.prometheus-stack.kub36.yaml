@@ -10,21 +10,22 @@ prometheus:
       # web-secret - is a Secret
       nginx.ingress.kubernetes.io/auth-secret: web-secret
       nginx.ingress.kubernetes.io/auth-realm: 'Authentication Required'
+      acme.cert-manager.io/http01-edit-in-place: "true"
       cert-manager.io/cluster-issuer: "letsencrypt"
     hosts:
-      - dev.158-160-202-126.nip.io
+      - dev.158-160-132-230.nip.io
     path: /prometheus/
     pathType: ImplementationSpecific
     tls:
       - secretName: kub36-letsencrypt-secret
         hosts:
-        - dev.158-160-202-126.nip.io
+        - dev.158-160-132-230.nip.io
   ## Settings affecting prometheusSpec
   ## ref: https://github.com/prometheus-operator/prometheus-operator/blob/master/Documentation/api.md#prometheusspec
   ##
   prometheusSpec:
     routePrefix: /prometheus/
-    externalUrl: https://dev.158-160-202-126.nip.io/prometheus/
+    externalUrl: https://dev.158-160-132-230.nip.io/prometheus/
     storage:
       volumeClaimTemplate:
         spec:

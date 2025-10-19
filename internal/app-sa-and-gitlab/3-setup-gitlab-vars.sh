@@ -23,6 +23,8 @@ ansible-playbook gitlab-set-project-vars.yaml -vv --extra-vars "
     app_ns=$APP_NS
     app_sa=$APP_SA
     app_db_secret=$APP_DB_SECRET
+    api_host=${API_HOST:-}
+    api_ext_ip=${API_EXT_IP:-}
 "
 
 deactivate

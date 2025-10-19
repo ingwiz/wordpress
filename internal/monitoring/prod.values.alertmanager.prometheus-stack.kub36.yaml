@@ -10,6 +10,7 @@ alertmanager:
       # web-secret - is a Secret
       nginx.ingress.kubernetes.io/auth-secret: web-secret
       nginx.ingress.kubernetes.io/auth-realm: 'Authentication Required'
+      acme.cert-manager.io/http01-edit-in-place: "true"
       cert-manager.io/cluster-issuer: "letsencrypt"
     hosts:
       - kub36.84-201-175-45.nip.io
