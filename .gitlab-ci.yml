@@ -19,6 +19,7 @@ stages:
     - if [ -n "${API_HOST}" ] && [ -n "${API_EXT_IP}" ]; then
         echo "${API_HOST} ${API_EXT_IP}" >> /etc/hosts ;
       fi
+    - cat /etc/hosts
     - cd ./wp
   script:
     - $HELM --debug upgrade --install wordpress wp-helm-chart/
