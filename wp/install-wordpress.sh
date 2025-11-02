@@ -2,7 +2,7 @@
 
 set -uxeo pipefail
 
-echo === Installing NFS Provisioner...
+echo === Installing Wordpress ...
 
 SCRIPTPATH="$( cd -- "$(dirname "$0")" >/dev/null 2>&1 ; pwd -P )"
 pushd ${SCRIPTPATH} >/dev/null
