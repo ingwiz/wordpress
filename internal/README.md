@@ -1,6 +1,6 @@
 ### Setup infrastructure for our application
 
-0. If you have not the kubeconfig file, download it to the `./secrets` and read `If the Cluster certificate issued for internal IP only` section below. Don't forget do `export KUBECONFIG=<fullpath-to-kubeconfig.file>`
+0. If you have not the kubeconfig file, download it to the `./secrets` and read `If the Cluster certificate issued for internal IP only` section below. Don't forget do `export KUBECONFIG=<fullpath-to-kubeconfig.file>` if the path to your kubernetes configuration file is non-default.
 1. Make environment file (`prod.env` or `dev.env`) and make a soft-link to it with name infra.env (`infra.env -> ENV-FILE`)
 2. Specify secrets for the environment in the `secrets/` forder. See `secrets/.sample` files for examples.
 3. Encrypt secrets: `./encrypt-secrets.sh`. Look in the file for the secrets list.

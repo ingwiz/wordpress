@@ -29,7 +29,8 @@
         api_url: "{{ gitlab_api_url }}"
         api_token: "{{ gitlab_project_api_token }}"
         project: "{{ gitlab_project }}"
-        purge: true
+        # purge: true
+        purge: false
         variables:
           - name: KUBECONFIG
             value: "{{ lookup('file', kubeconfig) }}"
