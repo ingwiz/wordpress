@@ -9,3 +9,4 @@
 9. Database backup
 10. Terraform for Yandex Managed Service for Kubernetes
 11. Set a preset password for wordpress user
+12. Fix API_EXT_IP in gitlab playbook

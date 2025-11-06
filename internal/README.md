@@ -14,7 +14,7 @@ kubectl patch storageclass nfs-client -p '{"metadata": {"annotations":{"storagec
 7. Install ingress-nginx (if it is not already installed): `./setup-ingress-nginx.sh`
 > [!NOTE]
 > If your LoadBalancer hasn't static external IP, you can get LB address via `kubectl -n ingress-nginx get service ingress-nginx-controller -o yaml`.
-> If you have a problem with the certificates Challenge stage, please replace `spec.externalTrafficPolicy: Local -> Cluster` in the service: `kubectl -n ingress-nginx patch ingress-nginx-controller -p '{"spec": {"externalTrafficPolicy": "Cluster"}}'`
+> If you have a problem with the certificates Challenge stage, please replace `spec.externalTrafficPolicy: Local -> Cluster` in the service: `kubectl -n ingress-nginx patch service ingress-nginx-controller -p '{"spec": {"externalTrafficPolicy": "Cluster"}}'`
 8. Install cert-manager: `./cert-manager/setup-certmgr.sh`
 9. Install Loki: `./logs/install-loki.sh`
 10. Install Fluent-bit: `./logs/install-fluent-bit.sh`
