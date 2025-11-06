@@ -33,7 +33,7 @@ ingress:
     # cert-manager.io/issue-temporary-certificate: "true"
     cert-manager.io/cluster-issuer: "letsencrypt"
   hosts:
-    - host: wp-dev.158-160-132-230.nip.io
+    - host: wp-dev.158-160-205-48.nip.io
       paths:
         - path: /
           pathType: ImplementationSpecific
@@ -43,4 +43,4 @@ ingress:
   tls:
     - secretName: wp-kub36-letsencrypt-secret
       hosts:
-      - wp-dev.158-160-132-230.nip.io
+      - wp-dev.158-160-205-48.nip.io
