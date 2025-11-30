@@ -25,6 +25,12 @@ wp_db_secret_name: wordpress-db-secret
 #   WORDPRESS_ADMIN_PASSWORD
 #   WORDPRESS_ADMIN_EMAIL
 wordpress_admin_secret_name: wordpress-admin-secret
+# --- WordPress Admin Values (Sensitive) ---
+wordpress:
+  # These values will be Base64 encoded and put into the Admin Secret
+  adminUser: "wpadmin"
+  adminPassword: "YOUR_SECURE_ADMIN_PASSWORD"
+  adminEmail: "admin@example.com"
 
 # This is for the secretes for pulling an image from a private repository more information can be found here: https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/
 imagePullSecrets: []

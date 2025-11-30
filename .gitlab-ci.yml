@@ -23,22 +23,15 @@ stages:
     - cd ./wp
     - wordpress_admin_secret_name=wordpress-admin-secret
   script:
-    - kubectl -n wordpress delete secret $wordpress_admin_secret_name || true
-    - |
-      kubectl -n wordpress create secret generic $wordpress_admin_secret_name \
-        --from-env-file=<(cat<<EOF
-      WORDPRESS_ADMIN_USER=$WORDPRESS_ADMIN_USER
-      WORDPRESS_ADMIN_PASSWORD=$WORDPRESS_ADMIN_PASSWORD
-      WORDPRESS_ADMIN_EMAIL=$WORDPRESS_ADMIN_EMAIL
-      EOF
-      )
     - $HELM --debug upgrade --install wordpress wp-helm-chart/
         -f ${VALUES}
         --namespace $APP_NS
         --set serviceAccount.name=$APP_SA
         --set wp_db_secret_name=$APP_DB_SECRET
         --set wordpress_admin_secret_name=$wordpress_admin_secret_name
-
+        --set wordpress.adminUser=$WORDPRESS_ADMIN_USER
+        --set wordpress.adminPassword=$WORDPRESS_ADMIN_PASSWORD
+        --set wordpress.adminEmail=$WORDPRESS_ADMIN_EMAIL
 
 app:deploy:dev:
   extends: .deploy

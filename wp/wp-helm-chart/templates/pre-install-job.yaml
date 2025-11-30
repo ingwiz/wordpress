@@ -4,7 +4,9 @@ metadata:
   name: {{ .Release.Name }}-configure-wordpress-job
   annotations:
     "helm.sh/hook": "pre-install"
-    # "helm.sh/hook-delete-policy": "hook-succeeded"
+    "helm.sh/hook-weight": "5" # Ensure it runs after the Secret (weight -5)
+    # comment on the following line if you have problems with the deployment
+    "helm.sh/hook-delete-policy": "hook-succeeded"
   labels: # Standard labels for organization
     app.kubernetes.io/managed-by: {{ .Release.Service | quote }}
     app.kubernetes.io/instance: {{ .Release.Name | quote }}
