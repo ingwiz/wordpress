@@ -51,7 +51,7 @@
             value: "{{ app_db_secret }}"
             variable_type: env_var
             environment_scope: "{{ cd_environment }}"
-            raw: true
+            masked: true
           - name: API_HOST
             value: "{{ api_host }}"
             variable_type: env_var
@@ -59,6 +59,21 @@
             raw: true
           - name: API_EXT_IP
             value: "{{ api_ext_ip }}"
+            variable_type: env_var
+            environment_scope: "{{ cd_environment }}"
+            raw: true
+          - name: WORDPRESS_ADMIN_USER
+            value: "{{ wordpress_admin_user }}"
+            variable_type: env_var
+            environment_scope: "{{ cd_environment }}"
+            raw: true
+          - name: WORDPRESS_ADMIN_PASSWORD
+            value: "{{ wordpress_admin_password }}"
+            variable_type: env_var
+            environment_scope: "{{ cd_environment }}"
+            masked: true
+          - name: WORDPRESS_ADMIN_EMAIL
+            value: "{{ wordpress_admin_email }}"
             variable_type: env_var
             environment_scope: "{{ cd_environment }}"
             raw: true
