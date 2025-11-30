@@ -1,0 +1,83 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ .Release.Name }}-configure-wordpress-job
+  annotations:
+    "helm.sh/hook": "pre-install"
+    # "helm.sh/hook-delete-policy": "hook-succeeded"
+  labels: # Standard labels for organization
+    app.kubernetes.io/managed-by: {{ .Release.Service | quote }}
+    app.kubernetes.io/instance: {{ .Release.Name | quote }}
+spec:
+  # The rest of your Job spec
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: wordpress-cli
+        image: wordpress:cli-2.12
+        env:
+          - name: WORDPRESS_URL
+            # requires for wp install command
+            value: {{ with (index .Values.ingress.hosts 0) }}{{ .host | quote }}{{ end }}
+          - name: WORDPRESS_DB_HOST
+            value: {{ .Values.db_host }}
+          - name: WORDPRESS_DB_NAME
+            valueFrom:
+              secretKeyRef:
+                name: {{ .Values.wp_db_secret_name }}
+                key: WORDPRESS_DB_NAME
+          - name: WORDPRESS_DB_USER
+            valueFrom:
+              secretKeyRef:
+                name: {{ .Values.wp_db_secret_name }}
+                key: WORDPRESS_DB_USER
+          - name: WORDPRESS_DB_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: {{ .Values.wp_db_secret_name }}
+                key: WORDPRESS_DB_PASSWORD
+          # Admin Credentials needed for wp-cli
+          - name: WORDPRESS_ADMIN_USER
+            valueFrom:
+              secretKeyRef:
+                name: {{ .Values.wordpress_admin_secret_name }}
+                key: WORDPRESS_ADMIN_USER
+          - name: WORDPRESS_ADMIN_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: {{ .Values.wordpress_admin_secret_name }}
+                key: WORDPRESS_ADMIN_PASSWORD
+          - name: WORDPRESS_ADMIN_EMAIL
+            valueFrom:
+              secretKeyRef:
+                name: {{ .Values.wordpress_admin_secret_name }}
+                key: WORDPRESS_ADMIN_EMAIL
+        command: 
+          - "sh"
+          - "-c"
+          - |
+            # run the next command only for debug
+            set -x
+
+            # Wait for the database service to be available
+            until nc -z -w 2 {{ .Values.db_host }} 3306; do
+              echo "Waiting for database connection..."
+              sleep 5
+            done
+
+            php -d memory_limit=512M "$(which wp)" core download
+
+            wp config create \
+              --dbname=$WORDPRESS_DB_NAME \
+              --dbuser=$WORDPRESS_DB_USER \
+              --dbpass=$WORDPRESS_DB_PASSWORD \
+              --dbhost=$WORDPRESS_DB_HOST
+
+            wp core install \
+              --url=$WORDPRESS_URL \
+              --title="My New Blog" \
+              --admin_user=${WORDPRESS_ADMIN_USER} \
+              --admin_password=${WORDPRESS_ADMIN_PASSWORD} \
+              --admin_email=${WORDPRESS_ADMIN_EMAIL} \
+              --skip-email

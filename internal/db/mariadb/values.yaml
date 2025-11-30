@@ -6,7 +6,7 @@ image:
   repository: "mariadb"
   pullPolicy: IfNotPresent
   # Overrides the image tag whose default is the chart appVersion.
-  tag: ""
+  tag: "12.1"
 
 ## Pull secrets and name override options
 imagePullSecrets: []

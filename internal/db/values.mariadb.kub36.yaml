@@ -3,8 +3,6 @@ storage:
   requestedSize: 10Gi
   # className: yc-network-hdd
 
-useDeployment: true
-
 # userDatabase: {}
   ## Optional existing secret with database name, user and password
   # existingSecret: mariadb-secret

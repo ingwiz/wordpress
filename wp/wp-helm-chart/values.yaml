@@ -19,6 +19,13 @@ image:
 #  WORDPRESS_DB_USER
 wp_db_secret_name: wordpress-db-secret
 
+# Secret name with admin creds
+# defined keys:
+#   WORDPRESS_ADMIN_USER
+#   WORDPRESS_ADMIN_PASSWORD
+#   WORDPRESS_ADMIN_EMAIL
+wordpress_admin_secret_name: wordpress-admin-secret
+
 # This is for the secretes for pulling an image from a private repository more information can be found here: https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/
 imagePullSecrets: []
 # This is to override the chart name.

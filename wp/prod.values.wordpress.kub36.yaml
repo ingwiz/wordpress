@@ -9,6 +9,8 @@ db_host: mariadb.mariadb.svc.cluster.local
 # serviceAccount:
 #   name: "wordpress-sa"
 
+wordpress_admin_secret_name: wordpress-admin-secret
+
 # Additional volumes on the output Deployment definition.
 volumes:
   - name: nfs-storage
