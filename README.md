@@ -1,12 +1,21 @@
-### Infrastructure setup
+## About
+
+Deploying a WordPress instance in Kubernetes.
+
+The goal of this project is learning IT technologies such as Kubernetes and Helm. It also touches upon the Observability stack, which includes:
+- Loki
+- Fluent-bit
+- Kube-prometheus-stack
+
+#### Infrastructure setup
 
 Read `./internal/README.md`
 
-### Deploy Application
+#### Deploy Application
 
 Use web interface of your Gitlab, or run `./wp/install-wordpress.sh`
 
-### CI/CD Variables
+#### CI/CD Variables
 
 CI/CD Variables set up by Infrastructure admin for each CI/CD environment. Do not change them:
 
